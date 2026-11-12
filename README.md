@@ -19,7 +19,7 @@
 
 Unlike traditional VQA pipelines (which rely on a heavy CNN to extract visual features separately), ViLT encodes image patches directly as token sequences, making it lightweight and fast without sacrificing accuracy.
 
-## Model — ViLT
+## ViLT model
 
 **Model used:** [`dandelin/vilt-b32-finetuned-vqa`](https://huggingface.co/dandelin/vilt-b32-finetuned-vqa) (HuggingFace)
 
