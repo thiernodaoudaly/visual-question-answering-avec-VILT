@@ -1,4 +1,4 @@
-# Tontu ma — Visual Question Answering with ViLT
+# Tontu ma: Visual Question Answering with ViLT
 
 <div align="center">
 
@@ -7,9 +7,9 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-**Upload an image, ask a question about it — ViLT answers instantly.**
+**Upload an image, ask a question about it, ViLT answers instantly.**
 
-*"Tontu ma" — Wolof for "answer me"*
+*"Tontu ma", wolof for "answer me"*
 
 </div>
 
@@ -17,7 +17,7 @@
 
 **Tontu ma** is a multimodal AI web app powered by **ViLT** (Vision-and-Language Transformer). It takes an image and a natural language question as input, and returns a direct answer by jointly processing image patches and text tokens inside a single transformer.
 
-Unlike traditional VQA pipelines (which rely on a heavy CNN to extract visual features separately), ViLT encodes image patches directly as token sequences — making it lightweight and fast without sacrificing accuracy.
+Unlike traditional VQA pipelines (which rely on a heavy CNN to extract visual features separately), ViLT encodes image patches directly as token sequences, making it lightweight and fast without sacrificing accuracy.
 
 ## Model — ViLT
 
@@ -31,7 +31,7 @@ Image  →  patch embeddings  ─┐
 Text   →  token embeddings  ─┘
 ```
 
-The answer is selected from a fixed vocabulary via **argmax over logits** — a classification problem rather than generation:
+The answer is selected from a fixed vocabulary via **argmax over logits**, a classification problem rather than generation:
 
 ```python
 outputs = model(**encoding)
@@ -40,7 +40,7 @@ answer = model.config.id2label[idx]
 ```
 
 **Why ViLT?**
-- No separate convolutional visual encoder — images go directly into the transformer as patch sequences
+- No separate convolutional visual encoder, images go directly into the transformer as patch sequences
 - Lower computational cost than two-stream architectures (e.g. ViLBERT, UNITER)
 - Strong performance on standard VQA benchmarks (VQA v2)
 
@@ -48,7 +48,7 @@ answer = model.config.id2label[idx]
 
 ```
 tontuma/
-├── app.py              # Streamlit app — model loading, UI, inference
+├── app.py              # Streamlit app, model loading, UI, inference
 ├── model_notes.md      # ViLT architecture notes
 ├── requirements.txt
 ├── LICENSE
@@ -59,7 +59,7 @@ tontuma/
 
 ```bash
 # Clone the repository
-git clone https://github.com/thiernodaoudaly/tontuma.git
+git clone https://github.com/tchernodawda/tontuma.git
 cd tontuma
 
 # Install dependencies
@@ -88,18 +88,11 @@ streamlit run app.py
 | A red car on a street | What color is the car? | red |
 | A plate of pasta | What food is shown? | pasta |
 
-## Roadmap
-
-- [ ] Add multilingual support (French questions via translation layer)
-- [ ] Switch from classification to generative VQA (e.g. BLIP-2, LLaVA) for open-ended answers
-- [ ] Add confidence score display alongside the answer
-- [ ] Deploy on Streamlit Cloud or HuggingFace Spaces
-
 ## Contributors
 - Thierno Daouda LY
 - Alimatou TALL
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+See [LICENSE](LICENSE) for details.
 
